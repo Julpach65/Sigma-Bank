@@ -5,7 +5,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jorge.web.app.sigmaBank.entity.User;
-import jorge.web.app.sigmaBank.serive.JwtService;
+import jorge.web.app.sigmaBank.service.JwtService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.lang.NonNull;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -27,22 +27,26 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     protected void doFilterInternal(
             @NonNull HttpServletRequest request,
             @NonNull HttpServletResponse response,
-            @NonNull FilterChain filterChain
-    ) throws ServletException, IOException {
-        String jwtToken = request.getHeader("Authorization");
-        if (jwtToken == null || !jwtService.isTokenValid(jwtToken.substring(7))){
+            @NonNull FilterChain filterChain) throws ServletException, IOException {
+        String authHeader = request.getHeader("Authorization");
+        if (authHeader == null || !authHeader.startsWith("Bearer ") || authHeader.length() < 8) {
             filterChain.doFilter(request, response);
             return;
         }
 
-        String subject = jwtService.extractSubject(
-                jwtToken.startsWith("Bearer") ? jwtToken.substring(7) : jwtToken);
+        String jwtToken = authHeader.substring(7);
+        if (!jwtService.isTokenValid(jwtToken)) {
+            filterChain.doFilter(request, response);
+            return;
+        }
+
+        String subject = jwtService.extractSubject(jwtToken);
 
         User user = (User) userDetailsService.loadUserByUsername(subject);
 
         var context = SecurityContextHolder.getContext();
 
-        if (user != null && context.getAuthentication() == null){
+        if (user != null && context.getAuthentication() == null) {
             var authenticationToken = new UsernamePasswordAuthenticationToken(user, null, user.getAuthorities());
 
             authenticationToken.setDetails(request);

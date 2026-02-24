@@ -1,4 +1,4 @@
-package jorge.web.app.sigmaBank.serive;
+package jorge.web.app.sigmaBank.service;
 
 
 import jorge.web.app.sigmaBank.dto.AccountDto;
@@ -8,7 +8,7 @@ import jorge.web.app.sigmaBank.entity.Account;
 import jorge.web.app.sigmaBank.entity.Transaction;
 import jorge.web.app.sigmaBank.entity.User;
 import jorge.web.app.sigmaBank.repository.AccountRepository;
-import jorge.web.app.sigmaBank.serive.helper.AccountHelper;
+import jorge.web.app.sigmaBank.service.helper.AccountHelper;
 import jorge.web.app.sigmaBank.util.RandomUtil;
 import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.Nullable;

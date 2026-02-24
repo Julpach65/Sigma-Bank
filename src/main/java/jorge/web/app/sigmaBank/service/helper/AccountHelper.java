@@ -1,4 +1,4 @@
-package jorge.web.app.sigmaBank.serive.helper;
+package jorge.web.app.sigmaBank.service.helper;
 
 import jorge.web.app.sigmaBank.dto.ConvertDto;
 import jorge.web.app.sigmaBank.entity.Account;
@@ -6,8 +6,8 @@ import jorge.web.app.sigmaBank.entity.Transaction;
 import jorge.web.app.sigmaBank.entity.Type;
 import jorge.web.app.sigmaBank.entity.User;
 import jorge.web.app.sigmaBank.repository.AccountRepository;
-import jorge.web.app.sigmaBank.serive.ExchangeRateService;
-import jorge.web.app.sigmaBank.serive.TransactionService;
+import jorge.web.app.sigmaBank.service.ExchangeRateService;
+import jorge.web.app.sigmaBank.service.TransactionService;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;

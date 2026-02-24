@@ -1,4 +1,4 @@
-package jorge.web.app.sigmaBank.serive;
+package jorge.web.app.sigmaBank.service;
 
 import jorge.web.app.sigmaBank.dto.UserDto;
 import jorge.web.app.sigmaBank.entity.User;

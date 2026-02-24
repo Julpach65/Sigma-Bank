@@ -2,7 +2,7 @@ package jorge.web.app.sigmaBank.controller;
 
 import jorge.web.app.sigmaBank.dto.UserDto;
 import jorge.web.app.sigmaBank.entity.User;
-import jorge.web.app.sigmaBank.serive.UserService;
+import jorge.web.app.sigmaBank.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
@@ -19,12 +19,12 @@ public class UserController {
     private final UserService userService;
 
     @PostMapping("/register")
-    public ResponseEntity<User> register(@RequestBody UserDto userDto){
+    public ResponseEntity<User> register(@RequestBody UserDto userDto) {
         return ResponseEntity.ok(userService.registerUser(userDto));
     }
 
     @PostMapping("/auth")
-    public ResponseEntity<?> authenticateUser(@RequestBody UserDto userDto){
+    public ResponseEntity<?> authenticateUser(@RequestBody UserDto userDto) {
         var authObject = userService.authenticateUser(userDto);
         return ResponseEntity.ok()
                 .header(HttpHeaders.AUTHORIZATION, (String) authObject.get("token"))

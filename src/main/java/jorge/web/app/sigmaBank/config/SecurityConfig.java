@@ -1,6 +1,5 @@
 package jorge.web.app.sigmaBank.config;
 
-
 import jorge.web.app.sigmaBank.filter.JwtAuthenticationFilter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
@@ -23,27 +22,25 @@ public class SecurityConfig {
     private final JwtAuthenticationFilter authFilter;
     private final AuthenticationProvider authenticationProvider;
 
-
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception{
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http.cors((c) -> c.configurationSource(corsConfigurationSource()))
-            .csrf(AbstractHttpConfigurer::disable)
-                .authorizeHttpRequests(request ->
-                    request.requestMatchers("/user/auth", "/user/register")
+                .csrf(AbstractHttpConfigurer::disable)
+                .authorizeHttpRequests(request -> request
+                        .requestMatchers("/user/auth", "/user/register", "/api/v1/user/auth", "/api/v1/user/register")
                         .permitAll()
                         .anyRequest()
-                        .authenticated()
-                )
-            .authenticationProvider(authenticationProvider)
-            .addFilterBefore(authFilter, UsernamePasswordAuthenticationFilter.class)
-            .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
+                        .authenticated())
+                .authenticationProvider(authenticationProvider)
+                .addFilterBefore(authFilter, UsernamePasswordAuthenticationFilter.class)
+                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
         return http.build();
     }
 
     @Bean
-    public CorsConfigurationSource corsConfigurationSource(){
+    public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration corsConfig = new CorsConfiguration();
-        corsConfig.addAllowedOrigin("hhtp://localhost:3000");
+        corsConfig.addAllowedOrigin("http://localhost:3000");
         corsConfig.addAllowedMethod("*");
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", corsConfig);

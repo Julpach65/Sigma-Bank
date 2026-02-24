@@ -1,4 +1,4 @@
-package jorge.web.app.sigmaBank.serive;
+package jorge.web.app.sigmaBank.service;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
